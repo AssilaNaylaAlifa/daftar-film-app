@@ -11,6 +11,11 @@ import Movies from "./pages/Movies";
 import MovieDetail from "./pages/MovieDetail";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import Dashboard from "./pages/Dashboard";
+import DashboardMovies from "./pages/DashboardMovies";
+import DashboardUsers from "./pages/DashboardUsers";
+
+import ProtectedRoute from "./components/ProtectedRoute";
 
 // 🌟 Bagian import dashboard dan ProtectedRoute yang sudah dihapus kini disingkirkan
 
@@ -63,6 +68,27 @@ function App() {
           path="/home"
           element={<Navigate to="/" />}
         />
+
+        <Route
+          path="/dashboard"
+          element={
+         <ProtectedRoute>
+            <Dashboard />
+         </ProtectedRoute>
+       }
+       >
+
+       <Route
+         path="movies"
+         element={<DashboardMovies />}
+        />
+
+       <Route
+         path="users"
+         element={<DashboardUsers />}
+       />
+
+      </Route>
 
         {/* 🌟 Rute /dashboard dan anak-anaknya sudah dihapus dari sini */}
 
